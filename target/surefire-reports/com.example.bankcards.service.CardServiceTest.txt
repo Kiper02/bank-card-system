@@ -1,0 +1,29 @@
+-------------------------------------------------------------------------------
+Test set: com.example.bankcards.service.CardServiceTest
+-------------------------------------------------------------------------------
+Tests run: 26, Failures: 3, Errors: 1, Skipped: 0, Time elapsed: 0.127 s <<< FAILURE! -- in com.example.bankcards.service.CardServiceTest
+com.example.bankcards.service.CardServiceTest.findById_WhenNotOwnerAndNotAdmin_ShouldThrowForbiddenException -- Time elapsed: 0.004 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting code to raise a throwable.
+	at com.example.bankcards.service.CardServiceTest.findById_WhenNotOwnerAndNotAdmin_ShouldThrowForbiddenException(CardServiceTest.java:476)
+
+com.example.bankcards.service.CardServiceTest.create_ShouldCreateNewCard -- Time elapsed: 0.007 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+expected: b9058ddd-1a78-4ce0-9fb4-555db979a137
+ but was: null
+	at com.example.bankcards.service.CardServiceTest.create_ShouldCreateNewCard(CardServiceTest.java:160)
+
+com.example.bankcards.service.CardServiceTest.findById_AsAdmin_ShouldReturnCard -- Time elapsed: 0.002 s <<< ERROR!
+com.example.bankcards.exception.ForbiddenException: 403 FORBIDDEN "You don't have permission to view this card"
+	at com.example.bankcards.service.CardService.findById(CardService.java:197)
+	at com.example.bankcards.service.CardServiceTest.findById_AsAdmin_ShouldReturnCard(CardServiceTest.java:489)
+
+com.example.bankcards.service.CardServiceTest.findById_AsOwner_ShouldReturnCard -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+expected: 049c2fcd-36b0-49b0-a0b1-db91e6c1e39d
+ but was: null
+	at com.example.bankcards.service.CardServiceTest.findById_AsOwner_ShouldReturnCard(CardServiceTest.java:456)
+
